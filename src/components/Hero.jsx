@@ -1,25 +1,35 @@
+import heroImg from '../assets/hero.png'
+
 export default function Hero() {
   return (
     <section id="hero" className="hero">
       <div className="hero-bg" />
       <div className="container hero-content">
-        <p className="hero-greeting">Hola, soy</p>
-        <h1 className="hero-name">Bogar Antonio Reyes Yam</h1>
-        <h2 className="hero-role">Estudiante de Ingeniería en Sistemas Computacionales</h2>
-        <p className="hero-desc">
-          Desarrollador frontend en formación, apasionado por crear interfaces web modernas,
-          funcionales y con experiencia de usuario cuidada. Me enfoco en React y el ecosistema
-          JavaScript para transformar ideas en código limpio. Me gustan los proyectos
-          desafiantes donde puedo aprender y crecer como profesional. Siempre buscando
-          nuevas oportunidades para aplicar y perfeccionar mis habilidades.
-        </p>
-        <div className="hero-actions">
-          <a href="#projects" className="btn btn-primary">
-            Ver proyectos
-          </a>
-          <a href="#contact" className="btn btn-outline">
-            Contactar
-          </a>
+        <div className="hero-text">
+          <p className="hero-greeting">Hola, soy</p>
+          <h1 className="hero-name">Bogar Antonio Reyes Yam</h1>
+          <h2 className="hero-role">Estudiante de Ingeniería en Sistemas Computacionales</h2>
+          <p className="hero-desc">
+            Desarrollador frontend en formación, apasionado por crear interfaces web modernas,
+            funcionales y con experiencia de usuario cuidada. Me enfoco en React y el ecosistema
+            JavaScript para transformar ideas en código limpio. Me gustan los proyectos
+            desafiantes donde puedo aprender y crecer como profesional. Siempre buscando
+            nuevas oportunidades para aplicar y perfeccionar mis habilidades.
+          </p>
+          <div className="hero-actions">
+            <a href="#projects" className="btn btn-primary">
+              Ver proyectos
+            </a>
+            <a href="#contact" className="btn btn-outline">
+              Contactar
+            </a>
+          </div>
+        </div>
+        <div className="hero-photo-wrapper">
+          <div className="hero-photo">
+            <img src={heroImg} alt="Bogar Antonio Reyes Yam" />
+          </div>
+          <div className="hero-photo-ring" />
         </div>
       </div>
       <style>{`
@@ -42,6 +52,13 @@ export default function Hero() {
         .hero-content {
           position: relative;
           z-index: 1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 60px;
+        }
+        .hero-text {
+          flex: 1;
         }
         .hero-greeting {
           font-size: 1.05rem;
@@ -50,9 +67,9 @@ export default function Hero() {
           margin-bottom: 8px;
         }
         .hero-name {
-          font-size: clamp(3rem, 8vw, 5.5rem);
+          font-size: clamp(2.4rem, 5vw, 3.5rem);
           font-weight: 800;
-          line-height: 1.05;
+          line-height: 1.1;
           background: var(--gradient-1);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -60,15 +77,15 @@ export default function Hero() {
           margin-bottom: 12px;
         }
         .hero-role {
-          font-size: 1.3rem;
+          font-size: 1.2rem;
           font-weight: 400;
           color: var(--text-secondary);
           margin-bottom: 20px;
         }
         .hero-desc {
-          font-size: 1.05rem;
+          font-size: 1rem;
           color: var(--text-secondary);
-          max-width: 540px;
+          max-width: 520px;
           line-height: 1.7;
           margin-bottom: 36px;
         }
@@ -76,6 +93,35 @@ export default function Hero() {
           display: flex;
           gap: 16px;
           flex-wrap: wrap;
+        }
+        .hero-photo-wrapper {
+          position: relative;
+          flex-shrink: 0;
+        }
+        .hero-photo {
+          width: 280px;
+          height: 280px;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 4px solid var(--accent);
+          position: relative;
+          z-index: 1;
+        }
+        .hero-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .hero-photo-ring {
+          position: absolute;
+          inset: -12px;
+          border-radius: 50%;
+          border: 2px solid rgba(108, 99, 255, 0.2);
+          animation: pulse-ring 3s ease-in-out infinite;
+        }
+        @keyframes pulse-ring {
+          0%, 100% { transform: scale(1); opacity: 0.5; }
+          50% { transform: scale(1.05); opacity: 1; }
         }
         .btn {
           display: inline-flex;
@@ -106,6 +152,28 @@ export default function Hero() {
           border-color: var(--accent);
           color: var(--accent);
           transform: translateY(-2px);
+        }
+        @media (max-width: 800px) {
+          .hero-content {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 40px;
+          }
+          .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+          .hero-desc {
+            text-align: center;
+          }
+          .hero-actions {
+            justify-content: center;
+          }
+          .hero-photo {
+            width: 220px;
+            height: 220px;
+          }
         }
       `}</style>
     </section>
