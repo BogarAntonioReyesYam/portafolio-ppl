@@ -101,10 +101,10 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
-        <span className="text-xs text-muted uppercase tracking-[0.2em]">Scroll</span>
-        <div className="w-px h-10 bg-stroke relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1/2 bg-text-primary animate-scroll-down" />
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-10">
+        <span className="text-[10px] text-muted/60 uppercase tracking-[0.15em]">Scroll</span>
+        <div className="w-px h-6 bg-stroke/40 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1/2 bg-text-primary/40 animate-scroll-down" />
         </div>
       </div>
     </section>
