@@ -22,27 +22,6 @@ const entries = [
     date: "2025",
     url: "https://youtu.be/-nTUQiOWqVs",
   },
-  {
-    title: "Formularios Web - Proyecto final",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=200&q=80",
-    readTime: "Proyecto",
-    date: "2025",
-    url: "https://github.com/BogarAntonioReyesYam/formularios.github.io",
-  },
-  {
-    title: "Metodologías Ágiles - Scrum, Kanban, XP",
-    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=200&q=80",
-    readTime: "Proyecto",
-    date: "2025",
-    url: "https://github.com/BogarAntonioReyesYam/metodologias-agiles.github.io",
-  },
-  {
-    title: "Primera práctica con Git y GitHub",
-    image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=200&q=80",
-    readTime: "Proyecto",
-    date: "2025",
-    url: "https://github.com/BogarAntonioReyesYam/practicaunid",
-  },
 ]
 
 export default function Journal() {
