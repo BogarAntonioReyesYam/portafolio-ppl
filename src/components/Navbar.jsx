@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const navLinks = ["Home", "Work", "Resume"]
+const navLinks = ["Home", "Work", "About"]
 
 export default function Navbar() {
   const [scrollY, setScrollY] = useState(0)
@@ -35,7 +35,7 @@ export default function Navbar() {
             style={{ background: 'linear-gradient(270deg, #89AACC 0%, #4E85BF 100%)' }}
           />
           <div className="relative w-full h-full rounded-full bg-bg flex items-center justify-center">
-            <span className="font-display italic text-[13px] text-text-primary">JA</span>
+            <span className="font-display italic text-[13px] text-text-primary">BA</span>
           </div>
         </button>
 
@@ -57,7 +57,10 @@ export default function Navbar() {
 
         <div className="w-px h-5 bg-stroke mx-1 hidden md:block" />
 
-        <button className="relative text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 group overflow-hidden">
+        <a
+          href="mailto:antonioyam890@gmail.com"
+          className="relative text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 group overflow-hidden"
+        >
           <span
             className="absolute rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             style={{ inset: '-2px' }}
@@ -65,7 +68,7 @@ export default function Navbar() {
           <span className="relative bg-surface rounded-full backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-1">
             Say hi <span>↗</span>
           </span>
-        </button>
+        </a>
       </div>
     </nav>
   )

@@ -3,10 +3,8 @@ import { gsap } from 'gsap'
 import Hls from 'hls.js'
 
 const socials = [
-  { name: "Twitter", url: "#" },
-  { name: "LinkedIn", url: "#" },
-  { name: "Dribbble", url: "#" },
-  { name: "GitHub", url: "#" },
+  { name: "GitHub", url: "https://github.com/BogarAntonioReyesYam" },
+  { name: "LinkedIn", url: "https://linkedin.com/in/bogar-reyes-yam" },
 ]
 
 const marqueeText = "BUILDING THE FUTURE \u2022 ".repeat(10)
@@ -65,12 +63,12 @@ export default function Footer() {
 
         <div className="flex flex-col items-center mb-16 md:mb-24">
           <a
-            href="mailto:hello@michaelsmith.com"
+            href="mailto:antonioyam890@gmail.com"
             className="group relative inline-flex items-center gap-3 rounded-full text-lg md:text-xl px-8 py-4 border border-stroke hover:border-transparent transition-all duration-300 overflow-hidden"
           >
             <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ inset: '-2px' }} />
             <span className="relative bg-bg/80 backdrop-blur-md rounded-full px-8 py-4 inline-flex items-center gap-3">
-              hello@michaelsmith.com <span>↗</span>
+              antonioyam890@gmail.com <span>↗</span>
             </span>
           </a>
         </div>
@@ -81,6 +79,8 @@ export default function Footer() {
               <a
                 key={social.name}
                 href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-xs text-muted hover:text-text-primary transition-colors duration-200 uppercase tracking-wider"
               >
                 {social.name}
@@ -90,7 +90,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs text-muted">Available for projects</span>
+            <span className="text-xs text-muted">Disponible para proyectos</span>
           </div>
         </div>
       </div>

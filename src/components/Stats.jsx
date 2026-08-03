@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
 
 const stats = [
-  { number: "20+", label: "Years Experience" },
-  { number: "95+", label: "Projects Done" },
-  { number: "200%", label: "Satisfied Clients" },
+  { number: "3+", label: "Años estudiando" },
+  { number: "15+", label: "Proyectos realizados" },
+  { number: "5+", label: "Tecnologías" },
 ]
 
 export default function Stats() {

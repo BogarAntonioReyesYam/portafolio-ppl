@@ -3,6 +3,7 @@ import LoadingScreen from './components/LoadingScreen'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import SelectedWorks from './components/SelectedWorks'
+import About from './components/About'
 import Journal from './components/Journal'
 import Explorations from './components/Explorations'
 import Stats from './components/Stats'
@@ -20,6 +21,7 @@ function App() {
           <main>
             <Hero />
             <SelectedWorks />
+            <About />
             <Journal />
             <Explorations />
             <Stats />

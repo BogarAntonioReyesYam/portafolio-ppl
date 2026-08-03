@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import Hls from 'hls.js'
+import heroImg from '../assets/hero.png'
 
-const roles = ["Creative", "Fullstack", "Founder", "Scholar"]
+const roles = ["Estudiante de ISC", "Desarrollador Frontend", "Creador de Interfaces"]
 
 export default function Hero() {
   const videoRef = useRef(null)
@@ -55,37 +56,46 @@ export default function Hero() {
       <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent" />
 
       <div ref={contentRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-        <div className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-8">
-          Collection '26
+        <div className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-6">
+          Portfolio '26
         </div>
 
-        <h1 className="name-reveal text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
-          Michael Smith
+        <div className="blur-in mb-8">
+          <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-white/10 mx-auto">
+            <img src={heroImg} alt="Bogar Antonio Reyes Yam" className="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <h1 className="name-reveal text-5xl md:text-7xl lg:text-8xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-4">
+          Bogar Antonio
+        </h1>
+        <h1 className="name-reveal text-5xl md:text-7xl lg:text-8xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6">
+          Reyes Yam
         </h1>
 
-        <p className="text-sm md:text-base text-muted max-w-md mb-12">
-          A{' '}
+        <p className="text-sm md:text-base text-muted max-w-md mb-4">
           <span key={roleIndex} className="font-display italic text-text-primary animate-role-fade-in inline-block">
             {roles[roleIndex]}
           </span>
-          {' '}lives in Chicago.
         </p>
 
-        <p className="blur-in text-sm md:text-base text-muted max-w-md mb-12">
-          Designing seamless digital interactions by focusing on the unique nuances which bring systems to life.
+        <p className="blur-in text-sm md:text-base text-muted max-w-lg mb-12">
+          Desarrollador frontend en formación, apasionado por crear interfaces web modernas,
+          funcionales y con experiencia de usuario cuidada. Me enfoco en React y el ecosistema
+          JavaScript para transformar ideas en código limpio.
         </p>
 
         <div className="blur-in inline-flex gap-4">
           <a href="#work" className="group relative rounded-full text-sm overflow-hidden">
             <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ inset: '-2px' }} />
             <span className="relative bg-text-primary group-hover:bg-bg text-bg group-hover:text-text-primary rounded-full px-7 py-3.5 inline-block transition-colors duration-300 hover:scale-105">
-              See Works
+              Ver proyectos
             </span>
           </a>
-          <a href="mailto:hello@michaelsmith.com" className="group relative rounded-full text-sm overflow-hidden">
+          <a href="mailto:antonioyam890@gmail.com" className="group relative rounded-full text-sm overflow-hidden">
             <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ inset: '-2px' }} />
             <span className="relative bg-bg border-2 border-stroke group-hover:border-transparent rounded-full px-7 py-3.5 inline-block text-text-primary transition-all duration-300 hover:scale-105">
-              Reach out...
+              Contactar
             </span>
           </a>
         </div>
