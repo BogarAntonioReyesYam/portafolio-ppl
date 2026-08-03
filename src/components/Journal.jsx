@@ -9,7 +9,14 @@ const entries = [
     url: "https://youtu.be/DPrzkfuQ3LE",
   },
   {
-    title: "Formularios Web con HTML y CSS",
+    title: "Tutorial - Formularios Web con HTML y CSS",
+    image: "https://img.youtube.com/vi/-nTUQiOWqVs/mqdefault.jpg",
+    readTime: "Video",
+    date: "2025",
+    url: "https://youtu.be/-nTUQiOWqVs",
+  },
+  {
+    title: "Formularios Web - Proyecto final",
     image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=200&q=80",
     readTime: "Proyecto",
     date: "2025",
