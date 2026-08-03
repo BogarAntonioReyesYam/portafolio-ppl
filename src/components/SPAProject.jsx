@@ -41,20 +41,79 @@ export default function SPAProject() {
           className="bg-surface border border-stroke rounded-3xl p-6 md:p-10 lg:p-12"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Illustration */}
+            {/* Galaxy Illustration */}
             <div className="flex items-center justify-center">
-              <div className="relative w-64 h-64 md:w-72 md:h-72">
-                {/* Rings */}
+              <div className="galaxy-container">
+                {/* Nebula glow */}
+                <div className="absolute inset-0 rounded-full bg-[#6c63ff]/5 blur-3xl" />
+                <div className="absolute inset-4 rounded-full bg-[#ff6b9d]/5 blur-2xl" />
+
+                {/* Spiral arms */}
+                <div className="galaxy-arm arm-1" />
+                <div className="galaxy-arm arm-2" />
+                <div className="galaxy-arm arm-3" />
+
+                {/* Orbital rings */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="absolute w-32 h-32 md:w-36 md:h-36 rounded-full border border-stroke/40" />
-                  <div className="absolute w-48 h-48 md:w-52 md:h-52 rounded-full border border-stroke/30" />
-                  <div className="absolute w-64 h-64 md:w-72 md:h-72 rounded-full border border-stroke/20" />
+                  <div className="absolute w-20 h-20 rounded-full border border-white/[0.04]" />
+                  <div className="absolute w-32 h-32 rounded-full border border-white/[0.06]" />
+                  <div className="absolute w-44 h-44 rounded-full border border-white/[0.05]" />
+                  <div className="absolute w-56 h-56 rounded-full border border-white/[0.04]" />
+                  <div className="absolute w-64 h-64 rounded-full border border-white/[0.03]" />
                 </div>
-                {/* Dots */}
-                <div className="absolute w-3 h-3 rounded-full bg-[#6c63ff] top-[15%] left-[20%] animate-[float_4s_ease-in-out_infinite]" />
-                <div className="absolute w-2.5 h-2.5 rounded-full bg-[#ff6b9d] top-[30%] right-[15%] animate-[float_4s_ease-in-out_infinite_0.3s]" />
-                <div className="absolute w-2 h-2 rounded-full bg-[#f59e0b] bottom-[25%] left-[30%] animate-[float_4s_ease-in-out_infinite_0.6s]" />
-                <div className="absolute w-2 h-2 rounded-full bg-[#00d4ff] bottom-[35%] right-[25%] animate-[float_4s_ease-in-out_infinite_0.9s]" />
+
+                {/* Stars - small dots scattered */}
+                {[
+                  { x: '12%', y: '18%', s: 1.5, d: 3, o: 0.4 },
+                  { x: '78%', y: '15%', s: 1, d: 4, o: 0.3 },
+                  { x: '85%', y: '60%', s: 1.5, d: 2.5, o: 0.5 },
+                  { x: '10%', y: '70%', s: 1, d: 3.5, o: 0.35 },
+                  { x: '25%', y: '85%', s: 1.5, d: 4.5, o: 0.25 },
+                  { x: '70%', y: '80%', s: 1, d: 3, o: 0.4 },
+                  { x: '90%', y: '35%', s: 1.5, d: 2, o: 0.45 },
+                  { x: '5%', y: '45%', s: 1, d: 5, o: 0.3 },
+                  { x: '55%', y: '5%', s: 1.5, d: 3.5, o: 0.35 },
+                  { x: '40%', y: '92%', s: 1, d: 4, o: 0.3 },
+                  { x: '92%', y: '85%', s: 1.5, d: 2.5, o: 0.4 },
+                  { x: '15%', y: '55%', s: 1, d: 3, o: 0.35 },
+                  { x: '65%', y: '10%', s: 1.5, d: 4.5, o: 0.25 },
+                  { x: '48%', y: '75%', s: 1, d: 3.5, o: 0.3 },
+                  { x: '30%', y: '25%', s: 1.5, d: 2, o: 0.5 },
+                  { x: '82%', y: '45%', s: 1, d: 4, o: 0.35 },
+                ].map((star, i) => (
+                  <div
+                    key={i}
+                    className="absolute rounded-full bg-white"
+                    style={{
+                      left: star.x,
+                      top: star.y,
+                      width: star.s,
+                      height: star.s,
+                      opacity: star.o,
+                      animation: `twinkle ${star.d}s ease-in-out infinite`,
+                    }}
+                  />
+                ))}
+
+                {/* Core glow */}
+                <div className="galaxy-core" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-3 h-3 rounded-full bg-white shadow-[0_0_15px_4px_rgba(255,255,255,0.6),0_0_40px_10px_rgba(108,99,255,0.4),0_0_80px_20px_rgba(108,99,255,0.15)]" />
+                </div>
+
+                {/* Orbiting planets */}
+                <div className="orbit orbit-1">
+                  <div className="planet planet-purple" />
+                </div>
+                <div className="orbit orbit-2">
+                  <div className="planet planet-pink" />
+                </div>
+                <div className="orbit orbit-3">
+                  <div className="planet planet-yellow" />
+                </div>
+                <div className="orbit orbit-4">
+                  <div className="planet planet-cyan" />
+                </div>
               </div>
             </div>
 
@@ -129,9 +188,158 @@ export default function SPAProject() {
       </div>
 
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-16px); }
+        .galaxy-container {
+          position: relative;
+          width: 280px;
+          height: 280px;
+          animation: galaxy-spin 60s linear infinite;
+        }
+
+        @media (min-width: 768px) {
+          .galaxy-container {
+            width: 320px;
+            height: 320px;
+          }
+        }
+
+        @keyframes galaxy-spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        .galaxy-arm {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 120%;
+          height: 2px;
+          transform-origin: left center;
+          opacity: 0.12;
+        }
+
+        .arm-1 {
+          background: linear-gradient(90deg, transparent, #6c63ff 20%, #ff6b9d 50%, transparent 80%);
+          transform: translate(-50%, -50%) rotate(0deg);
+          filter: blur(3px);
+          animation: arm-pulse 6s ease-in-out infinite;
+        }
+
+        .arm-2 {
+          background: linear-gradient(90deg, transparent, #ff6b9d 20%, #6c63ff 50%, transparent 80%);
+          transform: translate(-50%, -50%) rotate(120deg);
+          filter: blur(3px);
+          animation: arm-pulse 6s ease-in-out infinite 2s;
+        }
+
+        .arm-3 {
+          background: linear-gradient(90deg, transparent, #00d4ff 20%, #6c63ff 50%, transparent 80%);
+          transform: translate(-50%, -50%) rotate(240deg);
+          filter: blur(3px);
+          animation: arm-pulse 6s ease-in-out infinite 4s;
+        }
+
+        @keyframes arm-pulse {
+          0%, 100% { opacity: 0.08; }
+          50% { opacity: 0.18; }
+        }
+
+        .galaxy-core {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .galaxy-core::before {
+          content: '';
+          position: absolute;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(108, 99, 255, 0.3), transparent 70%);
+          animation: core-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes core-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.6; }
+          50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .orbit {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .orbit-1 {
+          animation: orbit-rotate 8s linear infinite;
+        }
+
+        .orbit-2 {
+          animation: orbit-rotate 12s linear infinite reverse;
+        }
+
+        .orbit-3 {
+          animation: orbit-rotate 16s linear infinite;
+        }
+
+        .orbit-4 {
+          animation: orbit-rotate 10s linear infinite reverse;
+        }
+
+        @keyframes orbit-rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        .planet {
+          position: absolute;
+          border-radius: 50%;
+          box-shadow: 0 0 8px 2px currentColor;
+        }
+
+        .planet-purple {
+          width: 8px;
+          height: 8px;
+          background: #6c63ff;
+          color: #6c63ff;
+          top: -30%;
+          right: 10%;
+        }
+
+        .planet-pink {
+          width: 7px;
+          height: 7px;
+          background: #ff6b9d;
+          color: #ff6b9d;
+          bottom: -20%;
+          left: 5%;
+        }
+
+        .planet-yellow {
+          width: 6px;
+          height: 6px;
+          background: #f59e0b;
+          color: #f59e0b;
+          top: 15%;
+          left: -15%;
+        }
+
+        .planet-cyan {
+          width: 6px;
+          height: 6px;
+          background: #00d4ff;
+          color: #00d4ff;
+          bottom: 10%;
+          right: -10%;
+        }
+
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.2; transform: scale(1); }
+          50% { opacity: 0.8; transform: scale(1.5); }
         }
       `}</style>
     </section>
