@@ -6,7 +6,6 @@ import SelectedWorks from './components/SelectedWorks'
 import SPAProject from './components/SPAProject'
 import About from './components/About'
 import Journal from './components/Journal'
-import Explorations from './components/Explorations'
 import Stats from './components/Stats'
 import Footer from './components/Footer'
 
@@ -25,7 +24,6 @@ function App() {
             <SPAProject />
             <About />
             <Journal />
-            <Explorations />
             <Stats />
           </main>
           <Footer />
