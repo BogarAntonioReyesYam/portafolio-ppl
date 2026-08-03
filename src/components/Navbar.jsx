@@ -1,153 +1,72 @@
 import { useState, useEffect } from 'react'
 
-const links = [
-  { label: 'Inicio', href: '#hero' },
-  { label: 'Sobre mí', href: '#about' },
-  { label: 'Habilidades', href: '#skills' },
-  { label: 'Proyectos', href: '#projects' },
-  { label: 'SPA Final', href: '#spa' },
-  { label: 'Contacto', href: '#contact' },
-]
+const navLinks = ["Home", "Work", "Resume"]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [scrollY, setScrollY] = useState(0)
+  const [active, setActive] = useState("Home")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const handleScroll = () => setScrollY(window.scrollY)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const scrollTo = (id) => {
+    setActive(id)
+    const el = document.getElementById(id.toLowerCase())
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-inner container">
-        <a href="#hero" className="navbar-logo">
-          {'Bogar'}
-        </a>
+    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
+      <div
+        className={`inline-flex items-center rounded-full backdrop-blur-md border border-white/10 bg-surface px-2 py-2 transition-shadow duration-300 ${
+          scrollY > 100 ? 'shadow-md shadow-black/10' : ''
+        }`}
+      >
         <button
-          className={`hamburger ${open ? 'open' : ''}`}
-          onClick={() => setOpen(!open)}
-          aria-label="Menú"
+          onClick={() => scrollTo("Home")}
+          className="relative w-9 h-9 rounded-full p-[2px] shrink-0 hover:scale-110 transition-transform duration-300 group"
         >
-          <span />
-          <span />
-          <span />
+          <div className="absolute inset-0 rounded-full accent-gradient opacity-100 group-hover:opacity-0 transition-opacity duration-300" />
+          <div
+            className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style={{ background: 'linear-gradient(270deg, #89AACC 0%, #4E85BF 100%)' }}
+          />
+          <div className="relative w-full h-full rounded-full bg-bg flex items-center justify-center">
+            <span className="font-display italic text-[13px] text-text-primary">JA</span>
+          </div>
         </button>
-        <nav className={`nav-menu ${open ? 'open' : ''}`}>
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="nav-link"
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
+
+        <div className="w-px h-5 bg-stroke mx-1 hidden md:block" />
+
+        {navLinks.map((link) => (
+          <button
+            key={link}
+            onClick={() => scrollTo(link)}
+            className={`text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 transition-all duration-200 ${
+              active === link
+                ? 'text-text-primary bg-stroke/50'
+                : 'text-muted hover:text-text-primary hover:bg-stroke/50'
+            }`}
+          >
+            {link}
+          </button>
+        ))}
+
+        <div className="w-px h-5 bg-stroke mx-1 hidden md:block" />
+
+        <button className="relative text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 group overflow-hidden">
+          <span
+            className="absolute rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            style={{ inset: '-2px' }}
+          />
+          <span className="relative bg-surface rounded-full backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-1">
+            Say hi <span>↗</span>
+          </span>
+        </button>
       </div>
-      <style>{`
-        .navbar {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          z-index: 1000;
-          padding: 16px 0;
-          transition: var(--transition);
-        }
-        .navbar.scrolled {
-          background: rgba(10, 10, 15, 0.85);
-          backdrop-filter: blur(16px);
-          padding: 12px 0;
-          border-bottom: 1px solid var(--border);
-        }
-        .navbar-inner {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-        .navbar-logo {
-          font-size: 1.3rem;
-          font-weight: 700;
-          color: var(--accent);
-          font-family: monospace;
-        }
-        .nav-menu {
-          display: flex;
-          gap: 32px;
-        }
-        .nav-link {
-          font-size: 0.9rem;
-          font-weight: 500;
-          color: var(--text-secondary);
-          transition: var(--transition);
-          position: relative;
-        }
-        .nav-link::after {
-          content: '';
-          position: absolute;
-          bottom: -4px;
-          left: 0;
-          width: 0;
-          height: 2px;
-          background: var(--accent);
-          transition: var(--transition);
-        }
-        .nav-link:hover {
-          color: var(--text-primary);
-        }
-        .nav-link:hover::after {
-          width: 100%;
-        }
-        .hamburger {
-          display: none;
-          flex-direction: column;
-          gap: 5px;
-          background: none;
-          border: none;
-          cursor: pointer;
-          padding: 4px;
-        }
-        .hamburger span {
-          width: 24px;
-          height: 2px;
-          background: var(--text-primary);
-          border-radius: 2px;
-          transition: var(--transition);
-        }
-        .hamburger.open span:nth-child(1) {
-          transform: rotate(45deg) translate(5px, 5px);
-        }
-        .hamburger.open span:nth-child(2) {
-          opacity: 0;
-        }
-        .hamburger.open span:nth-child(3) {
-          transform: rotate(-45deg) translate(5px, -5px);
-        }
-        @media (max-width: 700px) {
-          .hamburger { display: flex; }
-          .nav-menu {
-            position: fixed;
-            top: 60px;
-            left: 0;
-            right: 0;
-            background: var(--bg-secondary);
-            flex-direction: column;
-            padding: 24px;
-            gap: 20px;
-            transform: translateY(-120%);
-            opacity: 0;
-            transition: var(--transition);
-            border-bottom: 1px solid var(--border);
-          }
-          .nav-menu.open {
-            transform: translateY(0);
-            opacity: 1;
-          }
-        }
-      `}</style>
-    </header>
+    </nav>
   )
 }
