@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const navLinks = ["Home", "Work", "About"]
+const navLinks = ["Inicio", "Proyectos", "Sobre mí"]
 
 export default function Navbar() {
   const [scrollY, setScrollY] = useState(0)
@@ -14,7 +14,7 @@ export default function Navbar() {
 
   const scrollTo = (id) => {
     setActive(id)
-    const el = document.getElementById(id.toLowerCase())
+    const el = document.getElementById(id.toLowerCase().replace('í', 'i').replace('ó', 'o'))
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -66,7 +66,7 @@ export default function Navbar() {
             style={{ inset: '-2px' }}
           />
           <span className="relative bg-surface rounded-full backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-1">
-            Say hi <span>↗</span>
+            Contacto <span>↗</span>
           </span>
         </a>
       </div>

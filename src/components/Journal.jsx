@@ -38,13 +38,13 @@ export default function Journal() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-px bg-stroke" />
-              <span className="text-xs text-muted uppercase tracking-[0.3em]">Journal</span>
+              <span className="text-xs text-muted uppercase tracking-[0.3em]">Diario</span>
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
-              Recent <span className="font-display italic">thoughts</span>
+              Últimas <span className="font-display italic">entradas</span>
             </h2>
             <p className="text-muted mt-3 max-w-md">
-              Ideas, processes, and reflections on design and technology.
+              Videos, proyectos y reflexiones sobre mi proceso de aprendizaje.
             </p>
           </div>
         </motion.div>
