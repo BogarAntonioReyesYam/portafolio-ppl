@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
 
 const stats = [
-  { number: "3+", label: "Años estudiando" },
-  { number: "15+", label: "Proyectos realizados" },
+  { number: "1+", label: "Años estudiando" },
+  { number: "5+", label: "Proyectos realizados" },
   { number: "5+", label: "Tecnologías" },
 ]
 
