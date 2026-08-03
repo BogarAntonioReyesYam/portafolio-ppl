@@ -2,6 +2,13 @@ import { motion } from 'framer-motion'
 
 const entries = [
   {
+    title: "Anuncio de CriticPixel en TikTok",
+    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=200&q=80",
+    readTime: "Video",
+    date: "2026",
+    url: "https://www.tiktok.com/@criticpixel/video/7669657479822724359",
+  },
+  {
     title: "Mi experiencia con CriticPixel",
     image: "https://img.youtube.com/vi/DPrzkfuQ3LE/mqdefault.jpg",
     readTime: "Video",
