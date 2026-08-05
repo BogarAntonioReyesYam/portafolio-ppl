@@ -1,3 +1,4 @@
+import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 
 const features = [
@@ -9,7 +10,32 @@ const features = [
   "Interfaz intuitiva y experiencia de usuario pulida",
 ]
 
+const techs = [
+  { name: 'React', color: '#61dafb', orbit: 1, speed: 8, start: 0, desc: 'Librería de interfaces' },
+  { name: 'JavaScript', color: '#f7df1e', orbit: 1, speed: 8, start: 180, desc: 'Lenguaje de programación' },
+  { name: 'HTML', color: '#e34f26', orbit: 2, speed: 12, start: 45, desc: 'Estructura web' },
+  { name: 'CSS', color: '#264de4', orbit: 2, speed: 12, start: 225, desc: 'Estilos y diseño' },
+  { name: 'Git', color: '#f05032', orbit: 3, speed: 16, start: 90, desc: 'Control de versiones' },
+  { name: 'Node.js', color: '#339933', orbit: 3, speed: 16, start: 270, desc: 'Runtime de JavaScript' },
+  { name: 'Vercel', color: '#ffffff', orbit: 4, speed: 20, start: 30, desc: 'Despliegue y hosting' },
+  { name: 'Tailwind', color: '#06b6d4', orbit: 4, speed: 20, start: 200, desc: 'Framework CSS' },
+]
+
+const orbitRadii = [0, 70, 115, 165, 220]
+
 export default function SPAProject() {
+  const [hovered, setHovered] = useState(null)
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+  const containerRef = useRef(null)
+
+  const handleMouseMove = (e) => {
+    if (!containerRef.current) return
+    const rect = containerRef.current.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20
+    setMousePos({ x, y })
+  }
+
   return (
     <section id="spa" className="bg-bg py-16 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
@@ -42,27 +68,39 @@ export default function SPAProject() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Galaxy Illustration */}
-            <div className="flex items-center justify-center">
-              <div className="galaxy-container">
-                {/* Nebula glow */}
+            <div
+              className="flex items-center justify-center"
+              ref={containerRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => { setHovered(null); setMousePos({ x: 0, y: 0 }) }}
+            >
+              <div
+                className="galaxy-container"
+                style={{
+                  transform: `perspective(600px) rotateX(${mousePos.y * 0.3}deg) rotateY(${-mousePos.x * 0.3}deg)`,
+                  animationPlayState: hovered !== null ? 'paused' : 'running',
+                }}
+              >
                 <div className="absolute inset-0 rounded-full bg-[#6c63ff]/5 blur-3xl" />
                 <div className="absolute inset-4 rounded-full bg-[#ff6b9d]/5 blur-2xl" />
 
-                {/* Spiral arms */}
                 <div className="galaxy-arm arm-1" />
                 <div className="galaxy-arm arm-2" />
                 <div className="galaxy-arm arm-3" />
 
-                {/* Orbital rings */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="absolute w-20 h-20 rounded-full border border-white/[0.04]" />
-                  <div className="absolute w-32 h-32 rounded-full border border-white/[0.06]" />
-                  <div className="absolute w-44 h-44 rounded-full border border-white/[0.05]" />
-                  <div className="absolute w-56 h-56 rounded-full border border-white/[0.04]" />
-                  <div className="absolute w-64 h-64 rounded-full border border-white/[0.03]" />
+                  {[1, 2, 3, 4].map((i) => (
+                    <div
+                      key={i}
+                      className="absolute rounded-full border border-white/[0.05]"
+                      style={{
+                        width: orbitRadii[i] * 2,
+                        height: orbitRadii[i] * 2,
+                      }}
+                    />
+                  ))}
                 </div>
 
-                {/* Stars - small dots scattered */}
                 {[
                   { x: '12%', y: '18%', s: 1.5, d: 3, o: 0.4 },
                   { x: '78%', y: '15%', s: 1, d: 4, o: 0.3 },
@@ -72,14 +110,6 @@ export default function SPAProject() {
                   { x: '70%', y: '80%', s: 1, d: 3, o: 0.4 },
                   { x: '90%', y: '35%', s: 1.5, d: 2, o: 0.45 },
                   { x: '5%', y: '45%', s: 1, d: 5, o: 0.3 },
-                  { x: '55%', y: '5%', s: 1.5, d: 3.5, o: 0.35 },
-                  { x: '40%', y: '92%', s: 1, d: 4, o: 0.3 },
-                  { x: '92%', y: '85%', s: 1.5, d: 2.5, o: 0.4 },
-                  { x: '15%', y: '55%', s: 1, d: 3, o: 0.35 },
-                  { x: '65%', y: '10%', s: 1.5, d: 4.5, o: 0.25 },
-                  { x: '48%', y: '75%', s: 1, d: 3.5, o: 0.3 },
-                  { x: '30%', y: '25%', s: 1.5, d: 2, o: 0.5 },
-                  { x: '82%', y: '45%', s: 1, d: 4, o: 0.35 },
                 ].map((star, i) => (
                   <div
                     key={i}
@@ -95,25 +125,77 @@ export default function SPAProject() {
                   />
                 ))}
 
-                {/* Core glow */}
                 <div className="galaxy-core" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-3 h-3 rounded-full bg-white shadow-[0_0_15px_4px_rgba(255,255,255,0.6),0_0_40px_10px_rgba(108,99,255,0.4),0_0_80px_20px_rgba(108,99,255,0.15)]" />
                 </div>
 
-                {/* Orbiting planets */}
-                <div className="orbit orbit-1">
-                  <div className="planet planet-purple" />
-                </div>
-                <div className="orbit orbit-2">
-                  <div className="planet planet-pink" />
-                </div>
-                <div className="orbit orbit-3">
-                  <div className="planet planet-yellow" />
-                </div>
-                <div className="orbit orbit-4">
-                  <div className="planet planet-cyan" />
-                </div>
+                {techs.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="orbit"
+                    style={{
+                      animation: `orbit-rotate ${tech.speed}s linear infinite ${tech.start > 180 ? 'reverse' : ''}`,
+                      animationPlayState: hovered !== null ? 'paused' : 'running',
+                    }}
+                  >
+                    <button
+                      className="planet-btn"
+                      style={{
+                        position: 'absolute',
+                        top: `calc(50% - ${orbitRadii[tech.orbit]}px)`,
+                        left: 'calc(50% - 14px)',
+                        width: 28,
+                        height: 28,
+                        borderRadius: '50%',
+                        background: `${tech.color}20`,
+                        border: `2px solid ${hovered === tech.name ? tech.color : `${tech.color}50`}`,
+                        boxShadow: hovered === tech.name
+                          ? `0 0 20px ${tech.color}60, 0 0 40px ${tech.color}30`
+                          : `0 0 8px ${tech.color}30`,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        transition: 'all 0.3s ease',
+                        transform: `rotate(${-tech.start}deg) scale(${hovered === tech.name ? 1.3 : 1})`,
+                      }}
+                      onMouseEnter={() => setHovered(tech.name)}
+                      onMouseLeave={() => setHovered(null)}
+                    >
+                      <span
+                        style={{
+                          color: tech.color,
+                          fontSize: 9,
+                          fontWeight: 700,
+                          transform: `rotate(${tech.start}deg)`,
+                          lineHeight: 1,
+                        }}
+                      >
+                        {tech.name.slice(0, 2)}
+                      </span>
+                    </button>
+                  </div>
+                ))}
+
+                {hovered && (
+                  <div
+                    className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+                    style={{
+                      top: 'calc(50% + 20px)',
+                      animation: 'fadeIn 0.2s ease',
+                    }}
+                  >
+                    <div className="bg-surface/90 backdrop-blur-md border border-stroke rounded-lg px-3 py-1.5 text-center whitespace-nowrap">
+                      <div className="text-xs font-semibold" style={{ color: techs.find(t => t.name === hovered)?.color }}>
+                        {hovered}
+                      </div>
+                      <div className="text-[10px] text-muted">
+                        {techs.find(t => t.name === hovered)?.desc}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -274,67 +356,18 @@ export default function SPAProject() {
           justify-content: center;
         }
 
-        .orbit-1 {
-          animation: orbit-rotate 8s linear infinite;
-        }
-
-        .orbit-2 {
-          animation: orbit-rotate 12s linear infinite reverse;
-        }
-
-        .orbit-3 {
-          animation: orbit-rotate 16s linear infinite;
-        }
-
-        .orbit-4 {
-          animation: orbit-rotate 10s linear infinite reverse;
-        }
-
         @keyframes orbit-rotate {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
         }
 
-        .planet {
-          position: absolute;
-          border-radius: 50%;
-          box-shadow: 0 0 8px 2px currentColor;
+        .planet-btn:hover {
+          transform: scale(1.3) !important;
         }
 
-        .planet-purple {
-          width: 8px;
-          height: 8px;
-          background: #6c63ff;
-          color: #6c63ff;
-          top: -30%;
-          right: 10%;
-        }
-
-        .planet-pink {
-          width: 7px;
-          height: 7px;
-          background: #ff6b9d;
-          color: #ff6b9d;
-          bottom: -20%;
-          left: 5%;
-        }
-
-        .planet-yellow {
-          width: 6px;
-          height: 6px;
-          background: #f59e0b;
-          color: #f59e0b;
-          top: 15%;
-          left: -15%;
-        }
-
-        .planet-cyan {
-          width: 6px;
-          height: 6px;
-          background: #00d4ff;
-          color: #00d4ff;
-          bottom: 10%;
-          right: -10%;
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+          to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
         @keyframes twinkle {
