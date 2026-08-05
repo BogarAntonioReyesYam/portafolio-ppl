@@ -69,7 +69,7 @@ export default function SPAProject() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Galaxy Illustration */}
             <div
-              className="flex items-center justify-center"
+              className="flex items-center justify-center relative"
               ref={containerRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={() => { setHovered(null); setMousePos({ x: 0, y: 0 }) }}
@@ -143,10 +143,10 @@ export default function SPAProject() {
                       className="planet-btn"
                       style={{
                         position: 'absolute',
-                        top: `calc(50% - ${orbitRadii[tech.orbit]}px)`,
-                        left: 'calc(50% - 14px)',
-                        width: 28,
-                        height: 28,
+                        top: `calc(50% - ${orbitRadii[tech.orbit]}px - 18px)`,
+                        left: 'calc(50% - 18px)',
+                        width: 36,
+                        height: 36,
                         borderRadius: '50%',
                         background: `${tech.color}20`,
                         border: `2px solid ${hovered === tech.name ? tech.color : `${tech.color}50`}`,
@@ -166,7 +166,7 @@ export default function SPAProject() {
                       <span
                         style={{
                           color: tech.color,
-                          fontSize: 9,
+                          fontSize: 11,
                           fontWeight: 700,
                           transform: `rotate(${tech.start}deg)`,
                           lineHeight: 1,
@@ -177,26 +177,26 @@ export default function SPAProject() {
                     </button>
                   </div>
                 ))}
+              </div>
 
-                {hovered && (
-                  <div
-                    className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
-                    style={{
-                      top: 'calc(50% + 20px)',
-                      animation: 'fadeIn 0.2s ease',
-                    }}
-                  >
-                    <div className="bg-surface/90 backdrop-blur-md border border-stroke rounded-lg px-3 py-1.5 text-center whitespace-nowrap">
-                      <div className="text-xs font-semibold" style={{ color: techs.find(t => t.name === hovered)?.color }}>
-                        {hovered}
-                      </div>
-                      <div className="text-[10px] text-muted">
-                        {techs.find(t => t.name === hovered)?.desc}
-                      </div>
+              {hovered && (
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-20"
+                  style={{
+                    bottom: -10,
+                    animation: 'fadeIn 0.2s ease',
+                  }}
+                >
+                  <div className="bg-surface/95 backdrop-blur-md border border-stroke rounded-xl px-4 py-2 text-center whitespace-nowrap shadow-lg">
+                    <div className="text-sm font-bold" style={{ color: techs.find(t => t.name === hovered)?.color }}>
+                      {hovered}
+                    </div>
+                    <div className="text-xs text-muted">
+                      {techs.find(t => t.name === hovered)?.desc}
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             {/* Info */}
