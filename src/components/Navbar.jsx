@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
 
-const navLinks = ["Inicio", "Proyectos", "Sobre mí"]
+const navLinks = [
+  { label: "Inicio", id: "home" },
+  { label: "Proyectos", id: "work" },
+  { label: "Sobre mí", id: "about" },
+]
 
 export default function Navbar() {
   const [scrollY, setScrollY] = useState(0)
@@ -14,7 +18,7 @@ export default function Navbar() {
 
   const scrollTo = (id) => {
     setActive(id)
-    const el = document.getElementById(id.toLowerCase().replace('í', 'i').replace('ó', 'o'))
+    const el = document.getElementById(id)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -43,15 +47,15 @@ export default function Navbar() {
 
         {navLinks.map((link) => (
           <button
-            key={link}
-            onClick={() => scrollTo(link)}
+            key={link.id}
+            onClick={() => scrollTo(link.id)}
             className={`text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 transition-all duration-200 ${
-              active === link
+              active === link.id
                 ? 'text-text-primary bg-stroke/50'
                 : 'text-muted hover:text-text-primary hover:bg-stroke/50'
             }`}
           >
-            {link}
+            {link.label}
           </button>
         ))}
 
