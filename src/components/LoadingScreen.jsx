@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const words = ["Design", "Create", "Inspire"]
+const words = ["Código", "Diseño", "Innovación"]
 
 export default function LoadingScreen({ onComplete }) {
   const [count, setCount] = useState(0)
@@ -44,19 +44,24 @@ export default function LoadingScreen({ onComplete }) {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="text-xs text-muted uppercase tracking-[0.3em]"
+        className="flex items-center gap-3"
       >
-        Portfolio
+        <div className="w-8 h-8 rounded-full border-2 border-accent flex items-center justify-center">
+          <span className="font-display italic text-[11px] text-accent">BA</span>
+        </div>
+        <span className="text-xs text-muted uppercase tracking-[0.3em]">
+          Portafolio
+        </span>
       </motion.div>
 
       <div className="flex-1 flex items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={wordIndex}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            initial={{ y: 30, opacity: 0, filter: 'blur(8px)' }}
+            animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+            exit={{ y: -30, opacity: 0, filter: 'blur(8px)' }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-4xl md:text-6xl lg:text-7xl font-display italic text-text-primary/80"
           >
             {words[wordIndex]}
@@ -65,18 +70,26 @@ export default function LoadingScreen({ onComplete }) {
       </div>
 
       <div className="flex items-end justify-between">
-        <div />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          className="text-xs text-muted/50 tracking-widest"
+        >
+          Bogar Antonio Reyes Yam
+        </motion.div>
         <div className="text-6xl md:text-8xl lg:text-9xl font-display text-text-primary tabular-nums">
           {String(count).padStart(3, "0")}
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-stroke/50">
-        <div
-          className="h-full accent-gradient origin-left"
+      <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-stroke/30">
+        <motion.div
+          className="h-full origin-left"
           style={{
             transform: `scaleX(${count / 100})`,
-            boxShadow: '0 0 8px rgba(137, 170, 204, 0.35)',
+            background: 'linear-gradient(90deg, #6c63ff, #ff6b9d)',
+            boxShadow: '0 0 12px rgba(108, 99, 255, 0.4)',
           }}
         />
       </div>
