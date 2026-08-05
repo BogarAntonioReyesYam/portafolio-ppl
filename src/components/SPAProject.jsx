@@ -1,4 +1,3 @@
-import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 
 const features = [
@@ -11,31 +10,19 @@ const features = [
 ]
 
 const techs = [
-  { name: 'React', color: '#61dafb', orbit: 1, speed: 8, start: 0, desc: 'Librería de interfaces' },
-  { name: 'JavaScript', color: '#f7df1e', orbit: 1, speed: 8, start: 180, desc: 'Lenguaje de programación' },
-  { name: 'HTML', color: '#e34f26', orbit: 2, speed: 12, start: 45, desc: 'Estructura web' },
-  { name: 'CSS', color: '#264de4', orbit: 2, speed: 12, start: 225, desc: 'Estilos y diseño' },
-  { name: 'Git', color: '#f05032', orbit: 3, speed: 16, start: 90, desc: 'Control de versiones' },
-  { name: 'Node.js', color: '#339933', orbit: 3, speed: 16, start: 270, desc: 'Runtime de JavaScript' },
-  { name: 'Vercel', color: '#ffffff', orbit: 4, speed: 20, start: 30, desc: 'Despliegue y hosting' },
-  { name: 'Tailwind', color: '#06b6d4', orbit: 4, speed: 20, start: 200, desc: 'Framework CSS' },
+  { name: 'React', color: '#61dafb', orbit: 1, speed: 8, start: 0 },
+  { name: 'JavaScript', color: '#f7df1e', orbit: 1, speed: 8, start: 180 },
+  { name: 'HTML', color: '#e34f26', orbit: 2, speed: 12, start: 45 },
+  { name: 'CSS', color: '#264de4', orbit: 2, speed: 12, start: 225 },
+  { name: 'Git', color: '#f05032', orbit: 3, speed: 16, start: 90 },
+  { name: 'Node.js', color: '#339933', orbit: 3, speed: 16, start: 270 },
+  { name: 'Vercel', color: '#ffffff', orbit: 4, speed: 20, start: 30 },
+  { name: 'Tailwind', color: '#06b6d4', orbit: 4, speed: 20, start: 200 },
 ]
 
 const orbitRadii = [0, 70, 115, 165, 220]
 
 export default function SPAProject() {
-  const [hovered, setHovered] = useState(null)
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
-  const containerRef = useRef(null)
-
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20
-    setMousePos({ x, y })
-  }
-
   return (
     <section id="spa" className="bg-bg py-16 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
@@ -68,19 +55,8 @@ export default function SPAProject() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             {/* Galaxy Illustration */}
-            <div
-              className="flex items-center justify-center relative"
-              ref={containerRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={() => { setHovered(null); setMousePos({ x: 0, y: 0 }) }}
-            >
-              <div
-                className="galaxy-container"
-                style={{
-                  transform: `perspective(600px) rotateX(${mousePos.y * 0.3}deg) rotateY(${-mousePos.x * 0.3}deg)`,
-                  animationPlayState: hovered !== null ? 'paused' : 'running',
-                }}
-              >
+            <div className="flex items-center justify-center">
+              <div className="galaxy-container">
                 <div className="absolute inset-0 rounded-full bg-[#6c63ff]/5 blur-3xl" />
                 <div className="absolute inset-4 rounded-full bg-[#ff6b9d]/5 blur-2xl" />
 
@@ -136,37 +112,29 @@ export default function SPAProject() {
                     className="orbit"
                     style={{
                       animation: `orbit-rotate ${tech.speed}s linear infinite ${tech.start > 180 ? 'reverse' : ''}`,
-                      animationPlayState: hovered !== null ? 'paused' : 'running',
                     }}
                   >
-                    <button
-                      className="planet-btn"
+                    <div
                       style={{
                         position: 'absolute',
-                        top: `calc(50% - ${orbitRadii[tech.orbit]}px - 18px)`,
-                        left: 'calc(50% - 18px)',
-                        width: 36,
-                        height: 36,
+                        top: `calc(50% - ${orbitRadii[tech.orbit]}px - 14px)`,
+                        left: 'calc(50% - 14px)',
+                        width: 28,
+                        height: 28,
                         borderRadius: '50%',
                         background: `${tech.color}20`,
-                        border: `2px solid ${hovered === tech.name ? tech.color : `${tech.color}50`}`,
-                        boxShadow: hovered === tech.name
-                          ? `0 0 20px ${tech.color}60, 0 0 40px ${tech.color}30`
-                          : `0 0 8px ${tech.color}30`,
-                        cursor: 'pointer',
+                        border: `2px solid ${tech.color}50`,
+                        boxShadow: `0 0 8px ${tech.color}30`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        transition: 'all 0.3s ease',
-                        transform: `rotate(${-tech.start}deg) scale(${hovered === tech.name ? 1.3 : 1})`,
+                        transform: `rotate(${-tech.start}deg)`,
                       }}
-                      onMouseEnter={() => setHovered(tech.name)}
-                      onMouseLeave={() => setHovered(null)}
                     >
                       <span
                         style={{
                           color: tech.color,
-                          fontSize: 11,
+                          fontSize: 9,
                           fontWeight: 700,
                           transform: `rotate(${tech.start}deg)`,
                           lineHeight: 1,
@@ -174,29 +142,10 @@ export default function SPAProject() {
                       >
                         {tech.name.slice(0, 2)}
                       </span>
-                    </button>
+                    </div>
                   </div>
                 ))}
               </div>
-
-              {hovered && (
-                <div
-                  className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-20"
-                  style={{
-                    bottom: -10,
-                    animation: 'fadeIn 0.2s ease',
-                  }}
-                >
-                  <div className="bg-surface/95 backdrop-blur-md border border-stroke rounded-xl px-4 py-2 text-center whitespace-nowrap shadow-lg">
-                    <div className="text-sm font-bold" style={{ color: techs.find(t => t.name === hovered)?.color }}>
-                      {hovered}
-                    </div>
-                    <div className="text-xs text-muted">
-                      {techs.find(t => t.name === hovered)?.desc}
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Info */}
@@ -359,15 +308,6 @@ export default function SPAProject() {
         @keyframes orbit-rotate {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
-        }
-
-        .planet-btn:hover {
-          transform: scale(1.3) !important;
-        }
-
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
-          to { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
         @keyframes twinkle {
